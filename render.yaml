@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: maxwell-crest-holding
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NOTIFY_EMAIL
+        value: edwardmaxwell112@gmail.com
+      - key: MAIL_FROM
+        value: Maxwell Crest Holding <edwardmaxwell112@gmail.com>
+      - key: SEND_CONFIRMATION
+        value: "true"
+      # Render's free plan blocks SMTP, so email goes through Brevo's HTTPS API.
+      - key: BREVO_API_KEY
+        sync: false
